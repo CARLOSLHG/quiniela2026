@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Entrar' if mode == 'login' else 'Crear cuenta' }} | Quiniela Mundial{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>{{ 'Entrar' if mode == 'login' else 'Crear cuenta' }}</h1>
+  <form method="post" class="stack">
+    <label>
+      Usuario
+      <input name="username" autocomplete="username" required>
+    </label>
+    <label>
+      Password
+      <input name="password" type="password" autocomplete="{{ 'current-password' if mode == 'login' else 'new-password' }}" required>
+    </label>
+    <button class="primary" type="submit">{{ 'Entrar' if mode == 'login' else 'Registrarme' }}</button>
+  </form>
+</section>
+{% endblock %}

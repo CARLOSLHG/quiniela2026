@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Inicio | Quiniela Mundial{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">Mundial 2026</p>
+    <h1>Quiniela por eliminatorias</h1>
+    <p>Los pronosticos se abren y cierran por ronda. Al vencer el cronometro quedan bloqueados hasta que el admin active la siguiente fase.</p>
+  </div>
+  {% if active_round %}
+    <a class="primary" href="{{ url_for('round_predictions', slug=active_round.slug) }}">Jugar {{ active_round.label }}</a>
+  {% endif %}
+</section>
+
+<section class="grid">
+  <div>
+    <h2>Rondas</h2>
+    <div class="round-list">
+      {% for round in rounds %}
+        <a class="round-card {{ 'open' if round_status(round) == 'open' else '' }}" href="{{ url_for('round_predictions', slug=round.slug) }}">
+          <strong>{{ round.label }}</strong>
+          <span>{{ round.match_count }} partidos</span>
+          <small>
+            {% if round_status(round) == 'open' %}
+              Abierta hasta {{ round.closes_at|datetime_label }}
+            {% elif round_status(round) == 'waiting' %}
+              Abre {{ round.opens_at|datetime_label }}
+            {% else %}
+              Cerrada
+            {% endif %}
+          </small>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div>
+    <h2>Clasificacion</h2>
+    <table>
+      <thead>
+        <tr><th>Usuario</th><th>Puntos</th></tr>
+      </thead>
+      <tbody>
+        {% for row in leaderboard %}
+          <tr><td>{{ row.username }}</td><td>{{ row.points }}</td></tr>
+        {% else %}
+          <tr><td colspan="2">Aun no hay participantes.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

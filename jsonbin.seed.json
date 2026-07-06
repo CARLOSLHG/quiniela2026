@@ -1,0 +1,61 @@
+{
+  "settings": {
+    "tournamentName": "Quiniela Mundial 2026",
+    "adminInviteCodeHash": "ac9689e2272427085e35b9d3e3e8bed88cb3434828b43b86fc0596cad4c6e270",
+    "scoring": {
+      "exact": 3,
+      "sign": 1
+    }
+  },
+  "users": [
+    {
+      "id": "admin",
+      "username": "admin",
+      "passwordHash": "ac9689e2272427085e35b9d3e3e8bed88cb3434828b43b86fc0596cad4c6e270",
+      "role": "admin",
+      "createdAt": "2026-07-06T00:00:00.000Z"
+    }
+  ],
+  "rounds": [
+    {
+      "id": "cuartos",
+      "label": "4tos de final",
+      "opensAt": "2026-07-06T18:00:00.000Z",
+      "closesAt": "2026-07-10T18:00:00.000Z"
+    },
+    {
+      "id": "semifinales",
+      "label": "Semifinales",
+      "opensAt": "2026-07-10T20:00:00.000Z",
+      "closesAt": "2026-07-14T18:00:00.000Z"
+    },
+    {
+      "id": "final",
+      "label": "Final",
+      "opensAt": "2026-07-14T20:00:00.000Z",
+      "closesAt": "2026-07-18T18:00:00.000Z"
+    }
+  ],
+  "matches": [
+    {
+      "id": "qf1",
+      "roundId": "cuartos",
+      "homeTeam": "Equipo A",
+      "awayTeam": "Equipo B",
+      "kickoffAt": "2026-07-10T19:00:00.000Z",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "id": "qf2",
+      "roundId": "cuartos",
+      "homeTeam": "Equipo C",
+      "awayTeam": "Equipo D",
+      "kickoffAt": "2026-07-10T22:00:00.000Z",
+      "homeScore": null,
+      "awayScore": null
+    }
+  ],
+  "predictions": [],
+  "updatedAt": "2026-07-06T00:00:00.000Z"
+}

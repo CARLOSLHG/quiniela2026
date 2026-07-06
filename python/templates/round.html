@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ round.label }} | Quiniela Mundial{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">{{ round.label }}</p>
+      <h1>Pronosticos</h1>
+    </div>
+    <div class="status {{ status }}">
+      {% if status == 'open' %}
+        Abierta hasta {{ round.closes_at|datetime_label }}
+      {% elif status == 'waiting' %}
+        Abre {{ round.opens_at|datetime_label }}
+      {% else %}
+        Bloqueada
+      {% endif %}
+    </div>
+  </div>
+
+  <form method="post">
+    <div class="match-list">
+      {% for match in matches %}
+        {% set prediction = predictions.get(match.id) %}
+        <div class="match-row">
+          <div>
+            <strong>{{ match.home_team }}</strong>
+            <span>vs</span>
+            <strong>{{ match.away_team }}</strong>
+            <small>{{ match.kickoff_at|datetime_label }}</small>
+          </div>
+          <div class="score-inputs">
+            <input type="number" min="0" name="home_{{ match.id }}" value="{{ prediction.home_goals if prediction else '' }}" {{ 'disabled' if status != 'open' else '' }} required>
+            <span>-</span>
+            <input type="number" min="0" name="away_{{ match.id }}" value="{{ prediction.away_goals if prediction else '' }}" {{ 'disabled' if status != 'open' else '' }} required>
+          </div>
+        </div>
+      {% else %}
+        <p>El admin aun no ha cargado los partidos de esta ronda.</p>
+      {% endfor %}
+    </div>
+    {% if matches %}
+      <button class="primary" type="submit" {{ 'disabled' if status != 'open' else '' }}>Guardar quiniela</button>
+    {% endif %}
+  </form>
+</section>
+{% endblock %}

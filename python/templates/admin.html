@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Admin | Quiniela Mundial{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>Administracion</h1>
+  <h2>Cronometros por ronda</h2>
+  <div class="admin-grid">
+    {% for round in rounds %}
+      <form method="post" class="admin-card">
+        <input type="hidden" name="action" value="round">
+        <input type="hidden" name="round_id" value="{{ round.id }}">
+        <strong>{{ round.label }}</strong>
+        <label>Abre <input type="datetime-local" name="opens_at" value="{{ round.opens_at|datetime_input }}" required></label>
+        <label>Cierra <input type="datetime-local" name="closes_at" value="{{ round.closes_at|datetime_input }}" required></label>
+        <button type="submit">Guardar</button>
+      </form>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Crear partido</h2>
+  <form method="post" class="match-admin">
+    <input type="hidden" name="action" value="match">
+    <select name="round_id" required>
+      {% for round in rounds %}
+        <option value="{{ round.id }}">{{ round.label }}</option>
+      {% endfor %}
+    </select>
+    <input name="home_team" placeholder="Local" required>
+    <input name="away_team" placeholder="Visitante" required>
+    <input type="datetime-local" name="kickoff_at" required>
+    <button type="submit">Agregar</button>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Partidos y resultados</h2>
+  <div class="match-list">
+    {% for match in matches %}
+      <form method="post" class="match-row admin-match">
+        <input type="hidden" name="action" value="score">
+        <input type="hidden" name="match_id" value="{{ match.id }}">
+        <div>
+          <small>{{ match.round_label }} - {{ match.kickoff_at|datetime_label }}</small>
+          <strong>{{ match.home_team }} vs {{ match.away_team }}</strong>
+        </div>
+        <div class="score-inputs">
+          <input type="number" min="0" name="home_score" value="{{ match.home_score if match.home_score is not none else '' }}" required>
+          <span>-</span>
+          <input type="number" min="0" name="away_score" value="{{ match.away_score if match.away_score is not none else '' }}" required>
+          <button type="submit">Puntuar</button>
+        </div>
+      </form>
+    {% else %}
+      <p>No hay partidos cargados.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

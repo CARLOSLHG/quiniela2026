@@ -1,0 +1,272 @@
+:root {
+  color-scheme: light;
+  --bg: #f7f5ef;
+  --ink: #17212b;
+  --muted: #65717c;
+  --line: #d9ded8;
+  --panel: #ffffff;
+  --accent: #0f7b68;
+  --accent-ink: #ffffff;
+  --danger: #9f2734;
+  --success: #276f42;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.topbar {
+  align-items: center;
+  background: #10261f;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  min-height: 64px;
+  padding: 0 28px;
+}
+
+.brand {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+nav {
+  align-items: center;
+  display: flex;
+  gap: 16px;
+}
+
+nav form {
+  margin: 0;
+}
+
+button,
+.primary {
+  background: var(--accent);
+  border: 0;
+  border-radius: 8px;
+  color: var(--accent-ink);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-weight: 700;
+  justify-content: center;
+  padding: 10px 14px;
+}
+
+button:disabled,
+input:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.shell {
+  margin: 0 auto;
+  max-width: 1120px;
+  padding: 32px 20px 60px;
+}
+
+.hero {
+  align-items: center;
+  display: flex;
+  gap: 28px;
+  justify-content: space-between;
+  min-height: 260px;
+}
+
+.hero h1,
+.panel h1 {
+  font-size: clamp(2rem, 4vw, 4rem);
+  line-height: 1;
+  margin: 8px 0 14px;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 620px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.8fr);
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-bottom: 24px;
+  padding: 24px;
+}
+
+.narrow {
+  margin: 40px auto;
+  max-width: 460px;
+}
+
+.round-list,
+.match-list,
+.stack {
+  display: grid;
+  gap: 12px;
+}
+
+.round-card,
+.match-row,
+.admin-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  gap: 6px;
+  padding: 16px;
+}
+
+.round-card.open {
+  border-color: var(--accent);
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+
+small,
+.round-card span {
+  color: var(--muted);
+}
+
+table {
+  background: var(--panel);
+  border-collapse: collapse;
+  border-radius: 8px;
+  overflow: hidden;
+  width: 100%;
+}
+
+td,
+th {
+  border-bottom: 1px solid var(--line);
+  padding: 12px;
+  text-align: left;
+}
+
+.section-head,
+.match-row {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.status {
+  border-radius: 999px;
+  font-weight: 800;
+  padding: 8px 12px;
+}
+
+.status.open {
+  background: #dff4e9;
+  color: var(--success);
+}
+
+.status.waiting,
+.status.closed {
+  background: #f3e2e4;
+  color: var(--danger);
+}
+
+input,
+select {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  padding: 10px;
+  width: 100%;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.score-inputs {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+
+.score-inputs input {
+  max-width: 74px;
+  text-align: center;
+}
+
+.admin-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.match-admin {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr 1fr 1fr 1fr auto;
+}
+
+.flash {
+  border-radius: 8px;
+  font-weight: 700;
+  padding: 12px 14px;
+}
+
+.flash.error {
+  background: #f3e2e4;
+  color: var(--danger);
+}
+
+.flash.success {
+  background: #dff4e9;
+  color: var(--success);
+}
+
+@media (max-width: 760px) {
+  .topbar,
+  .hero,
+  .section-head,
+  .match-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .topbar {
+    gap: 12px;
+    padding: 16px 20px;
+  }
+
+  nav {
+    flex-wrap: wrap;
+  }
+
+  .grid,
+  .match-admin {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Quiniela Mundial{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="{{ url_for('index') }}">Quiniela Mundial</a>
+      <nav>
+        {% if g.user %}
+          {% if g.user.is_admin %}
+            <a href="{{ url_for('admin') }}">Admin</a>
+          {% endif %}
+          <span>{{ g.user.username }}</span>
+          <form action="{{ url_for('logout') }}" method="post">
+            <button type="submit">Salir</button>
+          </form>
+        {% else %}
+          <a href="{{ url_for('login') }}">Entrar</a>
+          <a href="{{ url_for('register') }}">Crear cuenta</a>
+        {% endif %}
+      </nav>
+    </header>
+
+    <main class="shell">
+      {% for category, message in get_flashed_messages(with_categories=true) %}
+        <p class="flash {{ category }}">{{ message }}</p>
+      {% endfor %}
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>
