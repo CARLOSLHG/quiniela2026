@@ -26,6 +26,23 @@ VITE_BASE_PATH=./
 
 JSONBin documenta la lectura con `GET /v3/b/<BIN_ID>/latest` y la actualizacion con `PUT /v3/b/<BIN_ID>`, usando `X-Access-Key` para apps JavaScript.
 
+Tambien puedes crear el bin desde terminal sin guardar claves:
+
+```bash
+export JSONBIN_MASTER_KEY='tu_master_key'
+npm run jsonbin:create
+```
+
+El comando imprimira `VITE_JSONBIN_BIN_ID=...`.
+
+Para probar que la app podra leer y escribir:
+
+```bash
+export VITE_JSONBIN_BIN_ID='tu_bin_id'
+export VITE_JSONBIN_ACCESS_KEY='tu_access_key_con_read_y_update'
+npm run jsonbin:test
+```
+
 ## Accesos iniciales
 
 Usuario admin inicial:
